@@ -1,7 +1,6 @@
-
 import React, { useState, useEffect } from 'react';
 import { WfiDataPoint } from '../types';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Defs, linearGradient, stop } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const generateInitialData = (): WfiDataPoint[] => {
     let data: WfiDataPoint[] = [];
@@ -52,12 +51,12 @@ const MutualAwakening: React.FC = () => {
                         data={data}
                         margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
                     >
-                        <Defs>
+                        <defs>
                             <linearGradient id="lineGradient" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="5%" stopColor="#00aaff" stopOpacity={0.8}/>
                                 <stop offset="95%" stopColor="#00aaff" stopOpacity={0.2}/>
                             </linearGradient>
-                        </Defs>
+                        </defs>
                         <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
                         <XAxis dataKey="epoch" stroke="#a0a0a0" name="Epoch" unit="" />
                         <YAxis stroke="#a0a0a0" domain={[0, 100]} unit="%" />
